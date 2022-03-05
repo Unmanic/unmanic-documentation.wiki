@@ -5,27 +5,29 @@ Verify you are running Windows 10, Version 1903, Build 18362 or higher.
 You may check this by pressing windows key R.
 
 In the run dialog, type: “winver” without the quotes and press enter. 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/winver_run.PNG)
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/winver.PNG)
+
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/winver_run.PNG)
+
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/winver.PNG)
 
 If you are not running Version 1903, Build 18362 or higher, you can download the Windows Update Assistant from Microsoft. https://www.microsoft.com/en-us/software-download/windows10 . 
 This will update your system to the newest Windows 10 version.
 
 As an administrator account, open a cmd window by pressing windows key R
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/cmd.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/cmd.PNG)
 
 In the run dialog, enter the command, cmd and click ok.
 Enter the following command in the cmd window: "wsl --install -d Ubuntu" without the quotes.
 Once the command has finished, reboot your computer.
 After rebooting, the Ubuntu install will continue. This will take a few minutes. Do not close the Ubuntu dialog box while it is installing.
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/post%20reboot%20ubuntu%20install.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/post%20reboot%20ubuntu%20install.PNG)
 
 You will eventually see a prompt to Enter new UNIX username: prompt. 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/username.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/username.PNG)
 
 Select a username and press enter. It will now prompt for a New password: . Enter a password and press enter. It will then ask you to Retype new password. Verify your password and press enter.
 You will now be at a bash prompt. If at any point, you close the Ubuntu bash window, you can re-open it by pressing windows key R and typing: bash then press ok.
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/run%20bash.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/run%20bash.PNG)
 
 #Mount your media library in WSL 2 Ubuntu
 
@@ -53,7 +55,7 @@ To verify the drive is now mounted, type: "df -h" without quotes.
 
 The drive will be shown somewhere in the listed  entries.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/df.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/df.PNG)
 
 
 #Docker for Windows
@@ -70,13 +72,13 @@ When the installation is complete, it will prompt you to log out of windows. Pre
 
 After logging back in, Docker will have you accept its terms of use. Click the I accept the terms box and hit Accept.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/docker%20starting.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/docker%20starting.PNG)
 
 Once the Docker starting message closes, click the Skip tutorial link.
 
 Next we will enable WSL2 support in docker. Click the gear icon on the top right of the Docker window to bring up settings.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/docker%20wsl%20setup.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/docker%20wsl%20setup.PNG)
 
 Click Resources from the left menu and then WSL INTEGRATION 
 
@@ -94,13 +96,13 @@ Finally, we will go to the Unmanic documentation page to get the shell script th
 
 In the Ubuntu bash window, type: "sudo nano -w /usr/local/bin/start-unmanic.sh" without the quotes. This will open the text editor nano. 
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/new%20nano.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/new%20nano.PNG)
 
 Once the nano window is open, copy the block of shellscript from the unmanic documentation link above. Switch back to your Ubuntu bash window with nano open and right click anywhere on the screen. This will paste in the shellscript copied from the documentation.
 
 Next, we will save and exit from nano. Press Ctrl x . You will see a message "Save modified buffer?" at the bottom left of the window. Type Y and press enter to save and exit.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/save%20nano.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/save%20nano.PNG)
 
 Next, we will set the shell script to be executable. In the Ubuntu bash window, type: "sudo chmod 755 /usr/local/bin/start-unmanic.sh" without the quotes.
 
@@ -108,7 +110,7 @@ Finally, in the Ubuntu bash window, type: "sudo start-unmanic.sh"  without quote
 
 If you are running the Windows firewall, you may see a security dialog. Click the Allow access button.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/windows%20security%20alert.PNG)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/windows%20security%20alert.PNG)
 
 Unmanic is now running in Docker. To access Unmanic, open a web browser window to http://localhost:8888
 
@@ -118,6 +120,6 @@ Problems can arise if the network connection to the computer is interrupted. If 
 
 If the network drive is connected,  and Unmanic still cannot see the library, quit Docker by right clicking the Docker icon in the system tray and click Quit Docker Desktop. Docker must be quit completely, the Restart option will not resolve the issue.
 
-![](https://github.com/austinsr1/unmanic-documentation/blob/master/static/unmanic_windows_install_images/quit%20docker.png)
+![](https://raw.githubusercontent.com/austinsr1/unmanic-documentation/master/static/unmanic_windows_install_images/quit%20docker.png)
 
 Restart Docker Desktop and restart Unmanic from the Ubuntu bash window.
